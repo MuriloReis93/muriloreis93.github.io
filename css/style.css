@@ -537,6 +537,52 @@ html[data-theme="light"] .neb-2 { background: #dcd9f4; }
 }
 .about-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 
+/* Objetivo em destaque */
+.goal { padding-top: clamp(20px, 4vw, 40px); }
+.goal-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(28px, 5vw, 60px);
+  border-radius: 28px;
+  background:
+    radial-gradient(900px circle at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    radial-gradient(700px circle at 100% 100%, color-mix(in srgb, #38d9ff 10%, transparent), transparent 55%),
+    color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.goal-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--spin, 0deg), transparent 0 60%, var(--accent) 75%, #38d9ff 85%, transparent 95%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 6s linear infinite;
+}
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spin { to { --spin: 360deg; } }
+.goal-card .kicker { margin-bottom: 18px; }
+.goal-lead {
+  margin: 0 0 clamp(30px, 4vw, 46px); max-width: 26ch;
+  font-size: clamp(28px, 4.2vw, 52px); font-weight: 500; line-height: 1.08; letter-spacing: -.03em;
+  color: var(--text);
+}
+.goal-lead em {
+  font-style: normal; color: transparent;
+  background: linear-gradient(100deg, var(--accent-300), #38d9ff 60%, var(--accent-100));
+  -webkit-background-clip: text; background-clip: text;
+}
+html[data-theme="light"] .goal-lead em { background: linear-gradient(100deg, var(--accent-300), #0e7490); -webkit-background-clip: text; background-clip: text; }
+.goal-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px; margin-bottom: 30px;
+}
+.goal-item {
+  padding: 20px; border: 1px solid var(--divider); border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  transition: transform .35s var(--ease), border-color .35s ease;
+}
+.goal-item:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.goal-num { display: block; margin-bottom: 14px; font: 12px var(--mono); letter-spacing: .1em; color: var(--accent-300); }
+.goal-item h3 { font-size: 18px; margin-bottom: 8px; }
+.goal-item p { margin: 0; font-size: 14.5px; color: color-mix(in srgb, var(--text) 70%, transparent); }
+
 /* Stack */
 .stack { padding-top: 0; }
 .stack-grid {
