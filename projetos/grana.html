@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grana — case | Murilo Reis</title>
+  <meta name="description" content="Como construí o Grana, um app full stack de controle financeiro com React, TypeScript, Node.js, Express e PostgreSQL.">
+  <meta name="author" content="Murilo Reis">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="canonical" href="https://muriloreis93.github.io/projetos/grana.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://muriloreis93.github.io/projetos/grana.html">
+  <meta property="og:title" content="Grana — case | Murilo Reis">
+  <meta property="og:description" content="App full stack de controle financeiro com React, TypeScript, Node.js e PostgreSQL.">
+  <meta property="og:image" content="https://muriloreis93.github.io/img/og.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    document.documentElement.classList.add('js', 'no-intro');
+    try { if (localStorage.getItem('murilo-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div id="spot" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true">
+    <canvas id="stars"></canvas>
+    <div class="neb neb-1"></div>
+    <div class="neb neb-2"></div>
+  </div>
+
+  <div class="page">
+    <nav class="nav" aria-label="Principal">
+      <div class="nav-bar">
+        <a class="brand" href="../index.html">murilo<span>.</span>reis</a>
+        <div class="nav-actions">
+          <button id="langToggle" class="btn btn-secondary btn-round" type="button" aria-label="Ver em inglês" data-en-label="View in Portuguese">EN</button>
+          <button id="themeToggle" class="btn btn-secondary btn-round btn-icon" type="button" aria-label="Alternar tema claro e escuro" data-en-label="Toggle light and dark theme"><span id="themeIcon">☾</span></button>
+          <a id="navCta" class="btn btn-primary btn-round" href="../index.html#contato" data-en="Get in touch">Falar comigo</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="conteudo">
+      <header class="case-hero">
+        <div class="wrap">
+          <a class="back" href="../index.html#projetos" data-en="← Back to projects">← Voltar aos projetos</a>
+          <span class="kicker" data-en="Personal finance · Full stack">Finanças pessoais · Full stack</span>
+          <h1>Grana</h1>
+          <p class="case-lead" data-en="A full stack app to track income and expenses, split spending by category and follow monthly goals with charts.">Aplicação full stack para controlar entradas e saídas, separar gastos por categoria e acompanhar metas mensais com gráficos.</p>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">Zod</span><span class="tag">Vitest</span>
+          </div>
+          <div class="feature-actions">
+            <a class="btn btn-secondary" href="https://github.com/MuriloReis93/grana" target="_blank" rel="noopener" data-en="See the code on GitHub ↗">Ver o código no GitHub ↗</a>
+          </div>
+
+          <nav class="case-toc" aria-label="Nesta página">
+            <a href="#por-que" data-en="Why I built it">Por que eu fiz</a>
+            <a href="#o-que-eu-fiz" data-en="What I built">O que eu fiz</a>
+            <a href="#arquitetura" data-en="Architecture">Arquitetura</a>
+            <a href="#decisoes" data-en="Technical decisions">Decisões técnicas</a>
+            <a href="#aprendi" data-en="What I learned">O que eu aprendi</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <div class="wrap">
+
+          <section class="case-section" id="por-que" data-reveal>
+            <h2 data-en="Why I built it">Por que eu fiz</h2>
+            <p data-en="I wanted real control over my money. I have a big savings goal for the next few years, and to get there I needed to see where every real was going — without a messy spreadsheet or an app full of ads.">Eu queria ter controle de verdade do meu dinheiro. Tenho uma meta grande de guardar grana nos próximos anos e, pra chegar lá, precisava enxergar pra onde cada real tá indo, sem planilha bagunçada e sem app cheio de propaganda.</p>
+            <p data-en="Coming from logistics, I've always worked with what comes in and what goes out of inventory. Grana is the same idea, just with money: every entry has a category, a date and a value, and at the end of the month the numbers have to add up.">Vindo da logística, sempre trabalhei com controle de entrada e saída de estoque. O Grana é a mesma ideia, só que com dinheiro: cada lançamento tem categoria, data e valor, e no fim do mês a conta tem que fechar.</p>
+            <p data-en="It was also my next step as a developer. I had already built desktop apps in C#, and I wanted to build a complete system — front-end, back-end and database — the way it's done in the industry.">Também foi meu próximo passo como dev. Eu já tinha feito apps desktop em C#, e queria construir um sistema completo, com front, back e banco, do jeito que se faz no mercado.</p>
+          </section>
+
+          <section class="case-section" id="o-que-eu-fiz" data-reveal>
+            <h2 data-en="What I built">O que eu fiz</h2>
+            <ul class="case-list">
+              <li><b>Front-end</b> — <span data-en="React + TypeScript, protected routes, a dashboard with charts (Recharts) and a responsive layout.">React + TypeScript, rotas protegidas, dashboard com gráficos (Recharts) e layout responsivo.</span></li>
+              <li><b>Back-end</b> — <span data-en="REST API in Node.js + Express, with JWT and bcrypt authentication and validation with Zod.">API REST em Node.js + Express, com autenticação JWT e bcrypt e validação com Zod.</span></li>
+              <li><b data-en="Database">Banco</b> — <span data-en="PostgreSQL, with reports computed directly in SQL.">PostgreSQL, com relatórios calculados direto no SQL.</span></li>
+              <li><b data-en="Quality">Qualidade</b> — <span data-en="tests with Vitest and continuous integration on GitHub Actions.">testes com Vitest e integração contínua no GitHub Actions.</span></li>
+              <li><b data-en="Deploy">Deploy</b> — <span data-en="published on Render, with the PostgreSQL database hosted on Neon.">publicado no Render, com o banco PostgreSQL no Neon.</span></li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="arquitetura" data-reveal>
+            <h2 data-en="Architecture">Arquitetura</h2>
+            <div class="arch">
+              <div class="arch-box"><small>Front-end</small><b>React + TS</b><span data-en="Screens, charts and protected routes">Telas, gráficos e rotas protegidas</span></div>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <div class="arch-box"><small>API REST</small><b>Node + Express</b><span data-en="JWT auth and Zod validation">Login com JWT e validação com Zod</span></div>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <div class="arch-box"><small data-en="Database">Banco</small><b>PostgreSQL</b><span data-en="Data and reports in SQL">Dados e relatórios em SQL</span></div>
+            </div>
+          </section>
+
+          <section class="case-section" id="decisoes" data-reveal>
+            <h2 data-en="Technical decisions">Decisões técnicas</h2>
+            <div class="decisions">
+              <div class="decision">
+                <h3 data-en="Money stored in cents">Dinheiro guardado em centavos</h3>
+                <p data-en="Values are saved as whole numbers of cents (R$ 12.50 becomes 1250). Decimal numbers in programming have rounding errors — in JavaScript, 0.1 + 0.2 isn't exactly 0.3 — and in a finance app every cent has to add up.">Os valores são salvos como números inteiros de centavos (R$ 12,50 vira 1250). Números decimais em programação têm erro de arredondamento (em JavaScript, 0.1 + 0.2 não dá exatamente 0.3), e num app de finanças cada centavo precisa fechar.</p>
+              </div>
+              <div class="decision">
+                <h3 data-en="Reports computed in SQL">Relatórios calculados no SQL</h3>
+                <p data-en="Report totals, such as spending by category, are computed by PostgreSQL itself, instead of loading every entry into JavaScript to add them up. The database does what it's best at, and the API only sends the result.">Os totais dos relatórios, como o gasto por categoria, são calculados pelo próprio PostgreSQL, em vez de trazer todos os lançamentos para o JavaScript e somar lá. O banco faz o que ele faz melhor, e a API só envia o resultado.</p>
+              </div>
+              <div class="decision">
+                <h3 data-en="Authentication with JWT and bcrypt">Autenticação com JWT e bcrypt</h3>
+                <p data-en="Passwords are never stored as plain text: they go through a bcrypt hash. After login the API issues a JWT token, and the private routes only answer requests that carry a valid token.">Senhas nunca ficam salvas em texto puro: passam por um hash com bcrypt. Depois do login, a API gera um token JWT, e as rotas privadas só respondem a quem envia um token válido.</p>
+              </div>
+              <div class="decision">
+                <h3 data-en="Validation with Zod">Validação com Zod</h3>
+                <p data-en="Everything that reaches the API is checked against a schema before touching the database — missing fields or invalid values are rejected with a clear message.">Tudo que chega na API é conferido com um schema antes de encostar no banco: campo faltando ou valor inválido é recusado com uma mensagem clara.</p>
+              </div>
+              <div class="decision">
+                <h3 data-en="Tests and CI">Testes e CI</h3>
+                <p data-en="Tests are written with Vitest, and GitHub Actions runs them automatically, so a change that breaks something shows up before it reaches the live version.">Os testes são escritos com Vitest, e o GitHub Actions roda tudo automaticamente, então uma mudança que quebra algo aparece antes de chegar na versão online.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="case-section" id="aprendi" data-reveal>
+            <h2 data-en="What I learned">O que eu aprendi</h2>
+            <ul class="case-list">
+              <li><b data-en="Money isn't stored with decimals.">Dinheiro não se guarda com vírgula.</b> <span data-en="In JavaScript, 0.1 + 0.2 doesn't give exactly 0.3. In a finance app that turns into a missing cent, so everything is saved in cents.">Em JavaScript, 0.1 + 0.2 não dá exatamente 0.3. Num app de finanças isso vira centavo sumindo, então tudo é salvo em centavos.</span></li>
+              <li><b data-en="Security isn't a detail.">Segurança não é detalhe.</b> <span data-en="Every query filters by the logged-in user, so nobody sees someone else's data by changing a number in the URL. And no SQL is built by gluing text together, which prevents SQL injection.">Toda consulta filtra pelo usuário logado, então ninguém vê os dados de outra pessoa trocando um número na URL. E nenhum SQL é montado juntando texto, o que evita SQL injection.</span></li>
+              <li><b data-en="Let the database do the math.">Deixar o banco fazer a conta.</b> <span data-en="PostgreSQL adds everything up right in SQL. It's faster than pulling every entry into JavaScript, and it stays fast as the data grows.">O PostgreSQL soma tudo direto no SQL. É mais rápido do que trazer todos os lançamentos pro JavaScript e continua rápido quando os dados crescem.</span></li>
+              <li><b data-en="Running on my machine is only half the job.">Rodar na minha máquina é só metade do trabalho.</b> <span data-en="Putting it online taught me to set up a cloud database (Neon), deploy (Render) and environment variables — and that a free server goes to sleep when nobody uses it.">Colocar no ar me ensinou a configurar banco na nuvem (Neon), deploy (Render) e variáveis de ambiente. E que servidor grátis dorme quando ninguém usa.</span></li>
+              <li><b data-en="Tests save time.">Teste economiza tempo.</b> <span data-en="Every time I push code to GitHub, the tests run on their own and warn me if I broke something.">Toda vez que eu mando código pro GitHub, os testes rodam sozinhos e avisam se eu quebrei alguma coisa.</span></li>
+            </ul>
+            <p data-en="Next up: recurring transactions (rent entered automatically every month) and importing a bank statement from CSV.">Próximos passos: transações recorrentes (o aluguel lançado sozinho todo mês) e importar o extrato do banco em CSV.</p>
+            <div class="feature-actions">
+              <a class="btn btn-secondary" href="https://github.com/MuriloReis93/grana" target="_blank" rel="noopener" data-en="See the code on GitHub ↗">Ver o código no GitHub ↗</a>
+            </div>
+          </section>
+
+          <div class="case-next" data-reveal>
+            <h2 data-en="Want to talk about this project?">Quer conversar sobre esse projeto?</h2>
+            <a class="btn btn-primary" href="../index.html#contato" data-en="Get in touch">Falar comigo</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-bottom">
+        <span>© 2026 Murilo Reis · Praia Grande – SP</span>
+        <a href="../index.html#projetos" data-en="← Back to projects">← Voltar aos projetos</a>
+        <a href="#conteudo" data-en="Back to top ↑">Voltar ao topo ↑</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
